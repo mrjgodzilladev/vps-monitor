@@ -1,0 +1,36 @@
+{
+  "name": "vps-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/server/main.ts",
+    "admin": "node --env-file-if-exists=.env apps/server/admin.ts",
+    "demo": "npm run build && node apps/server/main.ts --demo",
+    "test:e2e": "node --test --test-isolation=none tests/browser.e2e.ts",
+    "backup": "node --env-file-if-exists=.env apps/server/maintenance.ts backup",
+    "restore": "node --env-file-if-exists=.env apps/server/maintenance.ts restore",
+    "bench": "node scripts/bench.ts"
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "ipaddr.js": "2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "0.468.0"
+  }
+}

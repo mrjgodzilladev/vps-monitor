@@ -1,0 +1,44 @@
+[Unit]
+Description=VPS Monitor
+After=network.target
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=vps-monitor
+Group=vps-monitor
+WorkingDirectory=/opt/vps-monitor
+EnvironmentFile=/etc/vps-monitor/environment
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/vps-monitor/apps/server/main.ts
+StateDirectory=vps-monitor
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+SystemCallArchitectures=native
+TasksMax=64
+MemoryHigh=160M
+MemoryMax=256M
+LimitNOFILE=1024
+TimeoutStopSec=30s
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
