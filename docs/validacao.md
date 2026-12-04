@@ -1,4 +1,28 @@
-# Validação da versão 0.1.0
+# Validação local
+
+## V2
+
+A suíte Node passou com 25 testes usando fixtures e bind local autorizado. O Chromium validou login, navegação inclusive com Tab e Enter, gráfico, histórico HTTP paginado e salvamento de cenários. As [capturas](screenshots) representam o modo demonstração em quatro larguras. A inspeção de contraste dos temas é automatizada. Validação assistiva completa e Node 24 ficam pendentes. As evidências de segurança e desempenho estão em [SEGURANCA-V2.md](SEGURANCA-V2.md) e [BENCHMARK-V2.md](BENCHMARK-V2.md).
+
+### VM-02 — referência WebDriver durante a troca da janela do gráfico
+
+Na versão 0.2.0, a linha 110 original clicava no `<summary>` de “Ver dados do gráfico” após selecionar 6 h. A linha 62 propagava a resposta do WebDriver para o comando Element Click. A espera pelo rótulo de 6 h podia terminar com o gráfico anterior ainda montado. O efeito de mudança de janela limpa os dados e desmonta o gráfico e seu `<summary>` até a resposta da API. Se essa transição ocorrer entre Find Element e Element Click, a referência do nó anterior expira. O polling continua ativo. A troca de janela explica diretamente a desmontagem, e o erro reportado indica instabilidade de sincronização do teste. [WebDriver — Element Click](https://www.w3.org/TR/webdriver2/#element-click)
+
+O E2E agora localiza o controle do painel no estado esperado e aguarda a tabela visível após abrir e o estado fechado após fechar. Apenas esses cliques têm até três tentativas, com nova localização exclusivamente após `stale element reference`. Outros erros propagam imediatamente. Login, logout e salvamento continuam com um único clique. As verificações existentes foram preservadas.
+
+Em CachyOS com Node.js 26.13.1 e Chromium/ChromeDriver 158.0.8127.107, cinco chamadas consecutivas a `npm run test:e2e` passaram:
+
+| Execução | Resultado | Duração do teste |
+| --- | --- | ---: |
+| 1 | 1/1 | 3,003 s |
+| 2 | 1/1 | 3,379 s |
+| 3 | 1/1 | 3,139 s |
+| 4 | 1/1 | 3,155 s |
+| 5 | 1/1 | 3,035 s |
+
+`npm run check` e `npm run build` passaram. `npm test` passou com 25/25 testes, sem pulos. `npm audit` retornou zero vulnerabilidades.
+
+## Registro histórico da versão 0.1.0
 
 O workspace executou Node.js 26.13.1, npm 12.2.3 e Linux CachyOS. A versão recomendada para produção é a linha 24 LTS atualizada. A matriz do GitHub Actions cobre as duas linhas.
 

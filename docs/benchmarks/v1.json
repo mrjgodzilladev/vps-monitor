@@ -1,0 +1,20 @@
+{
+  "node": "v26.13.1",
+  "idle": {
+    "durationMs": 5005,
+    "rssMiB": 107.4765625,
+    "cpuPercentOfCore": 0.031646289663373676
+  },
+  "timings": {
+    "/api/state": {
+      "count": 100,
+      "p95Ms": 0.22663900000043213
+    },
+    "/api/history?range=1h": {
+      "count": 100,
+      "p95Ms": 0.6959270000006654
+    }
+  },
+  "sqliteBytes": 45056,
+  "walBytes": 53592
+}

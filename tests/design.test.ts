@@ -21,7 +21,7 @@ test('Contraste dos tokens de texto, estados, gráfico e foco nos dois temas', (
   const text = [
     ['ink', 'page'], ['ink', 'surface'], ['muted', 'page'], ['muted', 'surface'], ['muted', 'surface-alt'],
     ['accent', 'surface'], ['ok', 'ok-bg'], ['warn', 'warn-bg'], ['danger', 'danger-bg'],
-    ['side-text', 'navy'], ['side-muted', 'navy'], ['lime', 'side-hover'], ['navy', 'lime'],
+    ['side-text', 'navy'], ['side-muted', 'navy'], ['signal', 'side-hover'], ['navy', 'signal'],
   ]
   const graphics = [['chart-alt', 'surface'], ['accent', 'surface'], ['focus', 'surface'], ['focus', 'page']]
   for (const theme of [light, dark]) {

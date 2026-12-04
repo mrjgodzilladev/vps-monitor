@@ -1,6 +1,7 @@
 import { request as http } from 'node:http'
 import { request as https } from 'node:https'
 import { lookup } from 'node:dns/promises'
+import type { TLSSocket } from 'node:tls'
 import { isIP } from 'node:net'
 import ipaddr from 'ipaddr.js'
 
@@ -41,9 +42,11 @@ export async function pinAddress(host: string, privateIp?: string, resolve: (hos
   return candidates[0]
 }
 
-export async function fetchTarget(target: Target, maxBytes: number, timeout = 4500) {
+export async function fetchTarget(target: Target, maxBytes: number, timeout = 4500, parent?: AbortSignal) {
   const start = performance.now()
-  const signal = AbortSignal.timeout(timeout)
+  const timeoutSignal = AbortSignal.timeout(timeout)
+  const signal = parent ? AbortSignal.any([parent, timeoutSignal]) : timeoutSignal
+  signal.throwIfAborted()
   const url = targetUrl(target)
   const host = url.hostname.replace(/^\[|\]$/g, '')
   const resolve = pinAddress(host, target.privateIp)
@@ -54,7 +57,7 @@ export async function fetchTarget(target: Target, maxBytes: number, timeout = 45
   })
   try {
     const address = await Promise.race([resolve, deadline])
-    return await new Promise<{ status: number; body: string; latency: number }>((accept, reject) => {
+    return await new Promise<{ status: number; body: string; latency: number; tlsExpiry?: number | null }>((accept, reject) => {
       const request = (url.protocol === 'https:' ? https : http)(url, {
         signal, agent: false, family: address.family, maxHeaderSize: 8192,
         lookup: (_hostname, _options, callback) => callback(null, address.address, address.family),
@@ -63,7 +66,9 @@ export async function fetchTarget(target: Target, maxBytes: number, timeout = 45
         const status = response.statusCode ?? 0
         const latency = performance.now() - start
         if (maxBytes === 0) {
-          accept({ status, body: '', latency })
+          const certificate = url.protocol === 'https:' ? (response.socket as TLSSocket | null)?.getPeerCertificate() : null
+          const expiry = certificate?.valid_to ? Date.parse(certificate.valid_to) : NaN
+          accept({ status, body: '', latency, tlsExpiry: Number.isFinite(expiry) ? expiry : null })
           response.destroy()
           return
         }
@@ -90,12 +95,13 @@ export async function fetchTarget(target: Target, maxBytes: number, timeout = 45
   }
 }
 
-export async function probe(target: Target) {
+export type ProbeResult = { ok: boolean; status: number | null; latency: number; tlsExpiry?: number | null }
+export async function probe(target: Target, signal?: AbortSignal): Promise<ProbeResult> {
   const start = performance.now()
   try {
-    const { status, latency } = await fetchTarget(target, 0)
-    return { ok: status >= 200 && status < 300, status, latency }
+    const { status, latency, tlsExpiry } = await fetchTarget(target, 0, 4500, signal)
+    return { ok: status >= 200 && status < 300, status, latency, tlsExpiry }
   } catch {
-    return { ok: false, status: null, latency: performance.now() - start }
+    return { ok: false, status: null, tlsExpiry: null, latency: performance.now() - start }
   }
 }

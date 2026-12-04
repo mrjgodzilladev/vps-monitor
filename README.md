@@ -1,6 +1,6 @@
 # VPS Monitor
 
-Central de observabilidade Linux self-hosted. O Operations Desk mostra recursos, tráfego, armazenamento, disponibilidade HTTP e incidentes num painel em PT-BR. A coleta continua em segundo plano com SQLite local.
+Central de observabilidade Linux self-hosted. O Infrastructure Intelligence Studio reúne recursos Linux, histórico HTTP, alertas, incidentes, planejamento de capacidade e relatórios em PT-BR. A coleta continua em segundo plano com SQLite local.
 
 ## Comece pela demonstração
 
@@ -29,6 +29,11 @@ Abra [127.0.0.1:4310](http://127.0.0.1:4310) e use a conta criada no terminal. P
 - [Métricas, histórico e incidentes](docs/metricas.md)
 - [Backup e recuperação](docs/recuperacao.md)
 - [Validação, medidas e limitações](docs/validacao.md)
+- [Relatório VM-01](docs/VM-01.md)
+- [Segurança da V2](docs/SEGURANCA-V2.md)
+- [Benchmarks V1/V2](docs/BENCHMARK-V2.md)
+- [Checkpoint da implementação](docs/IMPLEMENTATION-STATUS.md)
+- [Backlog da V3](docs/BACKLOG-V3.md)
 - [Como contribuir](CONTRIBUTING.md)
 - [Como reportar um problema de segurança](SECURITY.md)
 

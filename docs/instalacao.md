@@ -68,4 +68,40 @@ ssh -N -L 4310:127.0.0.1:4310 seu-usuario@seu-servidor
 
 Abra `http://127.0.0.1:4310` no computador local. Para HTTPS, adapte [o exemplo do Nginx](../deploy/nginx/vps-monitor.conf), configure o certificado e defina `VPS_ORIGIN=https://monitor.seu-dominio`. Valide com `sudo nginx -t` antes de recarregar o Nginx e reiniciar o monitor. O cookie passa a exigir HTTPS. Em Cloudflare, use TLS completo com verificação do certificado da origem (Full strict) e desative cache para as rotas da aplicação. Recomenda-se restringir o hostname a administradores ou usar acesso privado. O backend aplica o limite por IP do socket. Atrás do Nginx, os clientes compartilham esse limite.
 
-A instalação documentada mede o host Linux. Docker fica fora desta versão.
+A instalação documentada é nativa. Quando executado sob isolamento, o coletor informa o escopo visível ao processo e, quando observável, o limite de memória do processo. As métricas de `/proc` podem representar um escopo mais amplo. A configuração e o planejamento devem considerar esse limite separadamente.
+
+## Atualização da V1
+
+Antes da primeira inicialização com a V2, faça um backup com `npm run backup -- CAMINHO-DO-BACKUP` usando a configuração da V1. A V2 migra o SQLite para o esquema 2 transacionalmente. Para voltar à V1, use o backup anterior à migração em um arquivo novo, conforme [recuperação](recuperacao.md).
+
+## CachyOS e outros Linux
+
+Com Node.js 24 ou 26 e npm já disponíveis, a demonstração dispensa instalação de serviços e permissões administrativas.
+
+```bash
+node --version
+npm ci --ignore-scripts
+npm run check
+npm test
+npm run demo
+```
+
+Para a execução autenticada, use a sequência de configuração e criação de conta do README. Para reproduzir o teste e as capturas usando Chromium e ChromeDriver já instalados:
+
+```bash
+npm run build
+VPS_SCREENSHOTS=1 CHROMIUM_BIN=/usr/bin/chromium CHROMEDRIVER_BIN=/usr/bin/chromedriver npm run test:e2e
+```
+
+`retentionDays` aceita inteiros de 1 a 30. `rules` pode configurar as chaves `cpu`, `memory`, `swap` e `disk`. Exemplo de regra superior para CPU:
+
+```json
+{
+  "retentionDays": 14,
+  "rules": {
+    "cpu": { "direction": "upper", "warning": 75, "critical": 90, "durationMs": 30000, "hysteresis": 5 }
+  }
+}
+```
+
+Use `lower` para condições abaixo dos limites, com valor crítico inferior ao de atenção. Configurar uma regra de disco aplica os mesmos limites às montagens selecionadas.
