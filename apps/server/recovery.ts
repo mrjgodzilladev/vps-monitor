@@ -30,7 +30,7 @@ export async function copyDatabase(source: string, destination: string, revoke =
     try {
       output.exec('PRAGMA trusted_schema=OFF; PRAGMA journal_mode=DELETE')
       if (output.prepare('PRAGMA application_id').get()?.application_id !== applicationId ||
-        output.prepare('PRAGMA user_version').get()?.user_version !== schemaVersion ||
+        !Array.from({ length: schemaVersion }, (_, index) => index + 1).includes(Number(output.prepare('PRAGMA user_version').get()?.user_version)) ||
         output.prepare('PRAGMA integrity_check(1)').get()?.integrity_check !== 'ok') throw new Error('Banco inválido.')
       if (revoke) output.exec('DELETE FROM sessions')
     } finally {

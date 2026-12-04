@@ -1,0 +1,33 @@
+{
+  "node": "v26.13.1",
+  "method": "seeded retention shape, not real-time",
+  "maximumServices": 16,
+  "metricKeys": 32,
+  "snapshots": [
+    {
+      "days": 1,
+      "dbBytes": 3035136,
+      "walBytes": 3003512
+    },
+    {
+      "days": 7,
+      "dbBytes": 20951040,
+      "walBytes": 6707392
+    },
+    {
+      "days": 14,
+      "dbBytes": 41758720,
+      "walBytes": 6810392
+    },
+    {
+      "days": 30,
+      "dbBytes": 102113280,
+      "walBytes": 8767392
+    }
+  ],
+  "elapsedMs": 2410,
+  "counts": {
+    "checks": 1382400,
+    "metrics": 599040
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "node": "v26.13.1",
+  "fixture": true,
+  "services": 16,
+  "idle": {
+    "durationMs": 5001,
+    "rssMiB": 108.07421875,
+    "cpuPercentOfCore": 0.14738707870829984,
+    "pssMiB": 70.515625
+  },
+  "collection": {
+    "count": 32,
+    "p50Ms": 0.16082599999936065,
+    "p95Ms": 1.2195920000003753
+  },
+  "eventLoop": {
+    "sampleResolutionMs": 10,
+    "p95Ms": 10.100735,
+    "maxMs": 1250.951167
+  },
+  "timings": {
+    "/api/state": {
+      "count": 50,
+      "p50Ms": 0.15850099999988743,
+      "p95Ms": 0.2508269999998447
+    },
+    "/api/history?range=1h": {
+      "count": 50,
+      "p50Ms": 0.5276650000005247,
+      "p95Ms": 0.922896000000037
+    },
+    "/api/services/fixture-0": {
+      "count": 50,
+      "p50Ms": 1.1094419999999445,
+      "p95Ms": 1.5014979999996285
+    },
+    "/api/report": {
+      "count": 50,
+      "p50Ms": 15.636506999999256,
+      "p95Ms": 17.35182199999963
+    }
+  },
+  "beforeSeed": {
+    "sqliteBytes": 65536,
+    "walBytes": 156592
+  },
+  "sqliteBytes": 65536,
+  "walBytes": 4029392
+}
